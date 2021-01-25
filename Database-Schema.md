@@ -13,7 +13,7 @@
 
 - unique index on `username`
 - unique index on `email`
-- Sequelize `hasMany` `Playlists` association
+- Sequelize `hasMany` `Likes` association
 
 ## [](#Songs)`Songs`
 
@@ -22,23 +22,23 @@
 | `id`         | integer   | not null, primary key |
 | `name`       | string    | not null              |
 | `artist`     | string    | not null              |
-| `playlistId` | integer   | indexed, foreign key  |
+| `filePath`   | string    | not null              |
 | `createdAt`  | datetime  | not null              |
 | `updatedAt`  | datetime  | not null              |
 
-- Sequelize `belongsTo` `Playlists` association
-- `playlistId` references `Playlists` table
+- Sequelize `hasMany` `Likes` association
 
-## [](#Playlists)`Playlists`
+## [](#Likes)`Likes`
 
 | column name | data type | details                        |
 | ----------- | --------- | ------------------------------ |
 | `id`        | integer   | not null, primary key          |
-| `name`      | string    | not null                       |
-| `authorId`  | integer   | not null, indexed, foreign key |
+| `userId`    | integer   | not null, indexed, foreign key |
+| `songId`    | integer   | not null, indexed, foreign key |
 | `createdAt` | datetime  | not null                       |
 | `updatedAt` | datetime  | not null                       |
 
-- `authorId` references `Users` table
+- `userId` references `Users` table
+- `songId` references `Songs` table
 - Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `Songs` association
+- Sequelize `belongsTo` `Songs` association

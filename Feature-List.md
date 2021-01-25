@@ -1,45 +1,46 @@
-Minimum Viable Product Feature List
+# Database Schema
 
-### 1. Hosting on Heroku
+## [](#Users)`Users`
 
-- Hosted on a live link that never sleeps
+| column name      | data type | details                   |
+| ---------------- | --------- | ------------------------- |
+| `id`             | integer   | not null, primary key     |
+| `username`       | string    | not null, indexed, unique |
+| `email`          | string    | not null, indexed, unique |
+| `hashedPassword` | string    | not null                  |
+| `createdAt`      | datetime  | not null                  |
+| `updatedAt`      | datetime  | not null                  |
 
-### 2. New account creation, login, and guest/demo login
+- unique index on `username`
+- unique index on `email`
+- Sequelize `hasMany` `Playlists` association
 
-- Users can sign up, sign in, log out
-- Users can use a demo login to try the site
-- Users can't use certain features without logging in (playing/interacting with music)
+## [](#Songs)`Songs`
 
-### 3. Interacting with music
+| column name  | data type | details               |
+| ------------ | --------- | --------------------- |
+| `id`         | integer   | not null, primary key |
+| `name`       | string    | not null              |
+| `artist`     | string    | not null              |
+| `playlistId` | integer   | indexed, foreign key  |
+| `createdAt`  | datetime  | not null              |
+| `updatedAt`  | datetime  | not null              |
 
-- Logged in users can play/pause and skip through songs
-- Logged in users can shuffle songs in a list
-- Logged in users can set songs to replay once
+- Sequelize `belongsTo` `Playlists` association
+- `playlistId` references `Playlists` table
 
-### 4. Creating Playlists
+## [](#Playlists)`Playlists`
 
-- Logged in users can create playlists
-- Logged in users can edit existing playlists
-- Logged in users can delete existing playlists
+| column name | data type | details                        |
+| ----------- | --------- | ------------------------------ |
+| `id`        | integer   | not null, primary key          |
+| `name`      | string    | not null                       |
+| `authorId`  | integer   | not null, indexed, foreign key |
+| `createdAt` | datetime  | not null                       |
+| `updatedAt` | datetime  | not null                       |
 
-### 5. Search for songs
+- `authorId` references `Users` table
+- Sequelize `belongsTo` `Users` association
+- Sequelize `hasMany` `Songs` association
 
-- Logged in users can search for songs
-
-### 6. Like/unlike songs (Bonus)
-
-- Logged in users can like and unlike songs
-- liked songs are displayed with a heart and added to a "liked songs" playlist
-
-
-### 7. Production README
-
-- Brief explanation of what the app is and does
-- How to start a development environment
-- Technologies used
-- Link to live site
-- Link to Wiki docs
-- Discussion of two features that show off the team's technical abilities
-- Discussion of both challenges faced and the way the team solved them
-- Code snippets to highlight the best code
 

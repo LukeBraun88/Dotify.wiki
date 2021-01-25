@@ -10,26 +10,27 @@ Minimum Viable Product Feature List
 - Users can use a demo login to try the site
 - Users can't use certain features without logging in (playing/interacting with music)
 
-### 4. Interacting with music
+### 3. Interacting with music
 
 - Logged in users can play/pause and skip through songs
 - Logged in users can shuffle songs in a list
 - Logged in users can set songs to replay once
 
-### 3. Creating Playlists
+### 4. Creating Playlists
 
 - Logged in users can create playlists
 - Logged in users can edit existing playlists
 - Logged in users can delete existing playlists
 
-### 5. Like/unlike songs
+### 5. Search for songs
+
+- Logged in users can search for songs
+
+### 6. Like/unlike songs (Bonus)
 
 - Logged in users can like and unlike songs
 - liked songs are displayed with a heart and added to a "liked songs" playlist
 
-### 6. Search for songs
-
-- Logged in users can search for songs
 
 ### 7. Production README
 

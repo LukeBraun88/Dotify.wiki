@@ -1,6 +1,3 @@
-
-### 1. Hosting on Heroku
-
 - Hosted on a live link that never sleeps
 
 ### 2. New account creation, login, and guest/demo login
@@ -11,7 +8,8 @@
 
 ### 3. Upload and Delete Music
 
-- Users can upload songs and delete existing songs
+- Users can upload songs
+- Users can delete existing songs
 
 ### 4. Interactive Music Player
 
